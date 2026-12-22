@@ -4,41 +4,56 @@ class Cell {
     this.x = index % mapWidth;
     this.y = Math.floor(index / mapWidth);
     this.checked = false;
-    this.correct;
   }
 }
 
-const createMap = (width, height) => {
-  const map = [];
-  map.width = width;
-  map.height = height;
+const createLevel = (name, width, height) => {
+  const level = {
+    name: name,
+    width: width,
+    height: height,
+    map: [],
+  };
 
   for (let i = 0; i < width * height; i++) {
-    map[i] = new Cell(width, i);
+    level.map[i] = new Cell(width, i);
   }
 
-  return map;
+  return level;
 };
 
-const printMap = (map) => {
+const printEmptyLevel = (level) => {
   const grid = document.querySelector(".map");
-  grid.style.setProperty("--map-row", map.height);
-  grid.style.setProperty("--map-col", map.width);
+  grid.style.setProperty("--map-row", level.height);
+  grid.style.setProperty("--map-col", level.width);
 
   while (grid.lastChild) {
     grid.removeChild(grid.lastChild);
   }
 
-  map.forEach((cell) => {
+  level.map.forEach((cell) => {
     const element = document.createElement("div");
+    element.pos = cell.x + "," + cell.y;
+    element.index = cell.index;
     $(grid).append(element);
   });
 };
 
-const map1 = createMap(4, 3);
-console.log(map1);
-printMap(map1);
+const currentLevel = createLevel("test", 4, 3);
+console.log(currentLevel);
+printEmptyLevel(currentLevel);
 
 $(document.querySelector(".map")).on("click", (event) => {
-  $(event.target).toggleClass("checked");
+  const cell = event.target;
+
+  $(cell).toggleClass("checked");
+  console.log("pos: " + cell.pos);
+  console.log("index: " + cell.index);
+  currentLevel.map[cell.index].checked = currentLevel.map[cell.index].checked
+    ? false
+    : true;
+});
+
+$(document.querySelector(".save-button")).on("click", (event) => {
+  console.log(currentLevel);
 });

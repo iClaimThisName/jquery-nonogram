@@ -38,3 +38,8 @@ body {
 .checked {
   background-color: blue;
 }
+
+.save-button {
+  width: 100px;
+  height: 100px;
+}
