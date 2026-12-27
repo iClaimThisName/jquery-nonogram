@@ -68,6 +68,12 @@ button {
   background-color: blue;
 }
 
+.level-select {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
 .save-button {
   width: 100px;
   height: 100px;
