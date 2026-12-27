@@ -38,7 +38,6 @@ const printLevel = (level) => {
 
   level.map.forEach((cell) => {
     const element = document.createElement("div");
-    element.pos = cell.x + "," + cell.y;
     element.index = cell.index;
     if (!cell.checked) correctTileAmount++;
 
@@ -47,21 +46,18 @@ const printLevel = (level) => {
 };
 
 const newLevel = (size) => {
+  isEditMode = true;
   currentLevel = createEmptyLevel(size);
   printLevel(currentLevel);
 };
 
-newLevel(20);
 let selectedLevel = "test";
 currentLevel = levels.find((level) => level["name"] === selectedLevel);
 printLevel(currentLevel);
 
 $(map).on("click", (event) => {
   const cell = event.target;
-
   $(cell).toggleClass("checked");
-  console.log("pos: " + cell.pos);
-  console.log("index: " + cell.index);
 
   if (isEditMode) {
     currentLevel.map[cell.index].checked ? false : true;
