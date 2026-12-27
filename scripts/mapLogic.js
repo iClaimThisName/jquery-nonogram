@@ -1,3 +1,7 @@
+const map = document.querySelector(".map");
+let isEditMode = false;
+let correctTileAmount = 0;
+
 class Cell {
   constructor(mapWidth, index) {
     this.index = index;
@@ -45,16 +49,25 @@ const newLevel = (size) => {
 };
 
 newLevel(20);
+let selectedLevel = "test";
+currentLevel = levels.find((level) => level["name"] === selectedLevel);
 
-$(document.querySelector(".map")).on("click", (event) => {
+$(map).on("click", (event) => {
   const cell = event.target;
 
   $(cell).toggleClass("checked");
   console.log("pos: " + cell.pos);
   console.log("index: " + cell.index);
-  currentLevel.map[cell.index].checked = currentLevel.map[cell.index].checked
-    ? false
-    : true;
+
+  if (isEditMode) {
+    currentLevel.map[cell.index].checked ? false : true;
+  } else {
+    if (currentLevel.map[cell.index].checked && $(cell).hasClass("checked")) {
+      correctTileAmount++;
+    } else {
+      correctTileAmount--;
+    }
+  }
 });
 
 $(document.querySelector(".save-button")).on("click", (event) => {
