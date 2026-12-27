@@ -1,8 +1,7 @@
 levels = [
   {
-    name: "test",
-    width: 4,
-    height: 3,
+    name: "checkers",
+    size: 4,
     map: [
       {
         index: 0,
@@ -72,6 +71,30 @@ levels = [
       },
       {
         index: 11,
+        x: 3,
+        y: 2,
+        checked: false,
+      },
+      {
+        index: 12,
+        x: 3,
+        y: 2,
+        checked: false,
+      },
+      {
+        index: 13,
+        x: 3,
+        y: 2,
+        checked: false,
+      },
+      {
+        index: 14,
+        x: 3,
+        y: 2,
+        checked: false,
+      },
+      {
+        index: 15,
         x: 3,
         y: 2,
         checked: false,
