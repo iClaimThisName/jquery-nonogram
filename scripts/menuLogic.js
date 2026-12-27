@@ -9,16 +9,17 @@ const editorUI = document.querySelector(".edit-mode");
 
 $(backButton).on("click", (event) => {
   $(mainMenu).removeClass("hidden");
+  $(backButton).addClass("hidden");
+
   $(levelSelect).addClass("hidden");
   $(editorUI).addClass("hidden");
   $(levelSelect).addClass("hidden");
-  $(backButton).addClass("hidden");
 });
 
 $(levelButton).on("click", (event) => {
   $(mainMenu).addClass("hidden");
-  $(levelSelect).removeClass("hidden");
   $(backButton).removeClass("hidden");
+  $(levelSelect).removeClass("hidden");
 });
 
 levels.forEach((level) => {
