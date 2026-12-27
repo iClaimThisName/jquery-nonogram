@@ -7,16 +7,16 @@ class Cell {
   }
 }
 
-const createLevel = (name, width, height) => {
+const createEmptyLevel = (size = 5) => {
   const level = {
-    name: name,
-    width: width,
-    height: height,
+    name: "empty",
+    width: size,
+    height: size,
     map: [],
   };
 
-  for (let i = 0; i < width * height; i++) {
-    level.map[i] = new Cell(width, i);
+  for (let i = 0; i < size * size; i++) {
+    level.map[i] = new Cell(size, i);
   }
 
   return level;
@@ -39,9 +39,12 @@ const printEmptyLevel = (level) => {
   });
 };
 
-const currentLevel = createLevel("test", 4, 3);
-console.log(currentLevel);
-printEmptyLevel(currentLevel);
+const newLevel = (size) => {
+  currentLevel = createEmptyLevel(size);
+  printEmptyLevel(currentLevel);
+};
+
+newLevel(5);
 
 $(document.querySelector(".map")).on("click", (event) => {
   const cell = event.target;
