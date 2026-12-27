@@ -8,12 +8,24 @@
     <script src="./jquery-4.1.0.min.js" defer></script>
     <script src="./scripts/levels.js" defer></script>
     <script src="./scripts/mapLogic.js" defer></script>
+    <script src="./scripts/menuLogic.js" defer></script>
   </head>
   <body>
-    <div class="map-container">
+    <button class="back-button hidden">back</button>
+    <div class="main-menu">
+      <button id="level-button">Levels</button>
+      <button id="tutorial-button">Tutorial</button>
+      <button id="map-editor-button">Map editor</button>
+    </div>
+    <div class="map-container hidden">
       <div class="map"></div>
     </div>
-    <input class="level-name" placeholder="enter level name" />
-    <button class="save-button">save map</button>
+    <div class="edit-mode hidden">
+      <input class="level-name" placeholder="enter level name" />
+      <button class="save-button">save map</button>
+    </div>
+    <div class="tutorial-mode"></div>
+    <div class="level-select hidden"></div>
+    <div class="game-mode"></div>
   </body>
 </html>
