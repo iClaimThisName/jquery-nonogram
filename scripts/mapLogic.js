@@ -30,6 +30,7 @@ const printLevel = (level) => {
   const grid = document.querySelector(".map");
   grid.style.setProperty("--map-row", level.height);
   grid.style.setProperty("--map-col", level.width);
+  correctTileAmount = 0;
 
   while (grid.lastChild) {
     grid.removeChild(grid.lastChild);
@@ -39,9 +40,7 @@ const printLevel = (level) => {
     const element = document.createElement("div");
     element.pos = cell.x + "," + cell.y;
     element.index = cell.index;
-    if (cell.checked) {
-      $(element).addClass("checked");
-    }
+    if (!cell.checked) correctTileAmount++;
 
     $(grid).append(element);
   });
@@ -73,6 +72,9 @@ $(map).on("click", (event) => {
       correctTileAmount--;
     }
     console.log(correctTileAmount);
+    if (correctTileAmount === currentLevel.height * currentLevel.width) {
+      console.log("win!");
+    }
   }
 });
 
