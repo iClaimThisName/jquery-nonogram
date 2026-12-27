@@ -44,7 +44,7 @@ const newLevel = (size) => {
   printEmptyLevel(currentLevel);
 };
 
-newLevel(5);
+newLevel(20);
 
 $(document.querySelector(".map")).on("click", (event) => {
   const cell = event.target;
