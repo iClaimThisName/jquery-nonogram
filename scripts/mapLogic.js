@@ -1,4 +1,5 @@
 const map = document.querySelector(".map");
+const nameInput = document.querySelector(".level-name");
 let isEditMode = false;
 let correctTileAmount = 0;
 
@@ -75,5 +76,6 @@ $(map).on("click", (event) => {
 });
 
 $(document.querySelector(".save-button")).on("click", (event) => {
+  currentLevel.name = nameInput.value;
   console.log(currentLevel);
 });
