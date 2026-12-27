@@ -26,7 +26,7 @@ const createEmptyLevel = (size = 5) => {
   return level;
 };
 
-const printEmptyLevel = (level) => {
+const printLevel = (level) => {
   const grid = document.querySelector(".map");
   grid.style.setProperty("--map-row", level.height);
   grid.style.setProperty("--map-col", level.width);
@@ -39,18 +39,23 @@ const printEmptyLevel = (level) => {
     const element = document.createElement("div");
     element.pos = cell.x + "," + cell.y;
     element.index = cell.index;
+    if (cell.checked) {
+      $(element).addClass("checked");
+    }
+
     $(grid).append(element);
   });
 };
 
 const newLevel = (size) => {
   currentLevel = createEmptyLevel(size);
-  printEmptyLevel(currentLevel);
+  printLevel(currentLevel);
 };
 
 newLevel(20);
 let selectedLevel = "test";
 currentLevel = levels.find((level) => level["name"] === selectedLevel);
+printLevel(currentLevel);
 
 $(map).on("click", (event) => {
   const cell = event.target;
@@ -67,6 +72,7 @@ $(map).on("click", (event) => {
     } else {
       correctTileAmount--;
     }
+    console.log(correctTileAmount);
   }
 });
 
