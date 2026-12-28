@@ -28,6 +28,11 @@ const createEmptyLevel = (size = 20) => {
 };
 
 const printLevel = (level) => {
+  const rowSets = [];
+  const columnSets = [];
+  let rowArray = [];
+  let columnArray = [];
+
   mapContainer.style.setProperty("--map-row", level.size);
   mapContainer.style.setProperty("--map-col", level.size);
 
@@ -37,12 +42,64 @@ const printLevel = (level) => {
 
   $(map).empty();
 
+  const check = (cell, dir, arr) => {
+    let previous;
+
+    if (!cell[dir] % level.size === 0) {
+      if (dir === "x") {
+        previous = currentLevel.map[cell.index - 1].checked ? true : false;
+      } else {
+        previous = currentLevel.map[cell.index - level.size].checked
+          ? true
+          : false;
+      }
+    }
+
+    if (cell.checked) {
+      if (previous) {
+        arr[arr.length - 1]++;
+      } else {
+        arr.push(1);
+      }
+    }
+
+    if (cell[dir] === level.size - 1) {
+      if (dir === "x") {
+        rowSets.push(rowArray);
+        rowArray = [];
+      } else {
+        columnSets.push(columnArray);
+        columnArray = [];
+      }
+    }
+  };
+
   level.map.forEach((cell) => {
     const element = document.createElement("div");
     element.index = cell.index;
     if (!cell.checked) correctTileAmount++;
 
     $(map).append(element);
+
+    check(cell, "x", rowArray);
+    check(cell, "y", columnArray);
+  });
+
+  let max = Math.max(...rowSets.map((a) => a.length));
+
+  if (Math.max(...columnSets.map((a) => a.length)) > max + "fr") {
+    max = Math.max(...columnSets.map((a) => a.length));
+  }
+
+  mapContainer.style.setProperty("--map-num-space", max + "fr");
+
+  rowSets.forEach((set) => {
+    const div = document.createElement("div");
+    $(div).addClass("map-nums");
+    //take this line below out, this is only for columns
+    $(div).addClass("column");
+    div.textContent = set.join(" ");
+    mapContainer.append(div);
   });
 };
 
@@ -57,7 +114,9 @@ $(map).on("click", (event) => {
   $(cell).toggleClass("checked");
 
   if (isEditMode) {
-    currentLevel.map[cell.index].checked ? false : true;
+    currentLevel.map[cell.index].checked = currentLevel.map[cell.index].checked
+      ? false
+      : true;
   } else {
     if (
       (currentLevel.map[cell.index].checked && $(cell).hasClass("checked")) ||
