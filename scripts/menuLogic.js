@@ -40,15 +40,22 @@ $(levelButton).on("click", (event) => {
   $(backButton).removeClass("hidden");
   $(levelSelect).removeClass("hidden");
 
+  while (levelSelect.lastChild) {
+    levelSelect.removeChild(levelSelect.lastChild);
+  }
+
   levels.forEach((level) => {
     const button = document.createElement("button");
     button.textContent = level.name;
+
+    $(button).on("click", (event) => {
+      $(levelSelect).addClass("hidden");
+      $(backButton).removeClass("hidden");
+      $(mapUI).removeClass("hidden");
+
+      const lvl = levels.find((item) => item.name === event.target.textContent);
+      printLevel(lvl);
+    });
     levelSelect.append(button);
   });
 });
-
-levelSelect.querySelectorAll("button").forEach((button) =>
-  button.addEventListener("click", (event) => {
-    console.log(event.target.textContent);
-  }),
-);
