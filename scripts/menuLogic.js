@@ -38,12 +38,12 @@ $(levelButton).on("click", (event) => {
   $(mainMenu).addClass("hidden");
   $(backButton).removeClass("hidden");
   $(levelSelect).removeClass("hidden");
-});
 
-levels.forEach((level) => {
-  const button = document.createElement("button");
-  button.textContent = level.name;
-  levelSelect.append(button);
+  levels.forEach((level) => {
+    const button = document.createElement("button");
+    button.textContent = level.name;
+    levelSelect.append(button);
+  });
 });
 
 levelSelect.querySelectorAll("button").forEach((button) =>
