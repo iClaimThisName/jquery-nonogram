@@ -54,6 +54,7 @@ $(levelButton).on("click", (event) => {
       $(mapUI).removeClass("hidden");
 
       const lvl = levels.find((item) => item.name === event.target.textContent);
+      currentLevel = lvl;
       printLevel(lvl);
     });
     levelSelect.append(button);
