@@ -35,9 +35,7 @@ const printLevel = (level) => {
   map.style.setProperty("--map-col", level.size);
   correctTileAmount = 0;
 
-  while (map.lastChild) {
-    map.removeChild(map.lastChild);
-  }
+  $(map).empty();
 
   level.map.forEach((cell) => {
     const element = document.createElement("div");
