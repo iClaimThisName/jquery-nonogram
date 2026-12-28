@@ -32,6 +32,7 @@ $(mapEditorButton).on("click", (event) => {
   $(backButton).removeClass("hidden");
   $(mapUI).removeClass("hidden");
   $(editorUI).removeClass("hidden");
+  newLevel();
 });
 
 $(levelButton).on("click", (event) => {

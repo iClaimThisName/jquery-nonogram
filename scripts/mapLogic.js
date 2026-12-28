@@ -12,7 +12,7 @@ class Cell {
   }
 }
 
-const createEmptyLevel = (size = 5) => {
+const createEmptyLevel = (size = 20) => {
   const level = {
     name: "empty",
     size: size,
@@ -51,14 +51,9 @@ const newLevel = (size) => {
   printLevel(currentLevel);
 };
 
-let selectedLevel = "checkers";
-currentLevel = levels.find((level) => level["name"] === selectedLevel);
-printLevel(currentLevel);
-
 $(map).on("click", (event) => {
   const cell = event.target;
   $(cell).toggleClass("checked");
-  console.log(cell.index);
 
   if (isEditMode) {
     currentLevel.map[cell.index].checked ? false : true;
