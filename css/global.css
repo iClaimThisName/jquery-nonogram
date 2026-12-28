@@ -1,6 +1,7 @@
 :root {
   --map-col: 1;
   --map-row: 1;
+  --map-num-space: 0fr;
 
   --green: rgb(33, 249, 131);
   --blue: rgb(0, 157, 255);
@@ -43,17 +44,30 @@ button {
 }
 
 .map-container {
-  display: flex;
-  aspect-ratio: 1/1;
+  display: grid;
+  grid-template-columns: var(--map-num-space) repeat(var(--map-col), 1fr);
+  grid-template-rows: var(--map-num-space) repeat(var(--map-row), 1fr);
   height: 60%;
+}
+
+.map-nums {
+  display: flex;
+  justify-self: center;
+  align-self: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+
+  &.column {
+    writing-mode: vertical-lr;
+  }
 }
 
 .map {
   display: grid;
   justify-self: center;
   align-self: center;
+  grid-area: 2 / 2 / span 20 / span 20;
 
-  width: 100%;
   height: 100%;
 
   grid-template-columns: repeat(var(--map-col), 1fr);
@@ -89,7 +103,7 @@ button {
 .save-button {
   width: 150px;
   height: 80px;
-  background-color: var(--save);
+  background-color: var(--blue);
 }
 
 .back-button {

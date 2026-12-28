@@ -1,4 +1,5 @@
 const map = document.querySelector(".map");
+const mapContainer = document.querySelector(".map-container");
 const nameInput = document.querySelector(".level-name");
 let isEditMode = false;
 let correctTileAmount = 0;
@@ -27,13 +28,15 @@ const createEmptyLevel = (size = 20) => {
 };
 
 const printLevel = (level) => {
-  const grid = document.querySelector(".map");
-  grid.style.setProperty("--map-row", level.size);
-  grid.style.setProperty("--map-col", level.size);
+  mapContainer.style.setProperty("--map-row", level.size);
+  mapContainer.style.setProperty("--map-col", level.size);
+
+  map.style.setProperty("--map-row", level.size);
+  map.style.setProperty("--map-col", level.size);
   correctTileAmount = 0;
 
-  while (grid.lastChild) {
-    grid.removeChild(grid.lastChild);
+  while (map.lastChild) {
+    map.removeChild(map.lastChild);
   }
 
   level.map.forEach((cell) => {
@@ -41,7 +44,7 @@ const printLevel = (level) => {
     element.index = cell.index;
     if (!cell.checked) correctTileAmount++;
 
-    $(grid).append(element);
+    $(map).append(element);
   });
 };
 
