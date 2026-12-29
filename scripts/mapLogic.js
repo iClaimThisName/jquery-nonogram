@@ -91,6 +91,9 @@ const printLevel = (level) => {
     max = Math.max(...columnSets.map((a) => a.length));
   }
 
+  while (mapContainer.children.length > 2) {
+    mapContainer.lastChild.remove();
+  }
   mapContainer.style.setProperty("--map-num-space", max + "fr");
 
   columnSets.forEach((set) => {
