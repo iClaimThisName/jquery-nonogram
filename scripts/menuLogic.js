@@ -3,6 +3,7 @@ const tutorialButton = document.querySelector("#tutorial-button");
 const mapEditorButton = document.querySelector("#map-editor-button");
 const backButton = document.querySelector(".back-button");
 const debugButton = document.querySelector(".debug-button");
+const saveButton = document.querySelector(".save-button");
 
 const mainMenu = document.querySelector(".main-menu");
 const levelSelect = document.querySelector(".level-select");
@@ -37,6 +38,22 @@ $(mapEditorButton).on("click", (event) => {
   $(mapUI).removeClass("hidden");
   $(editorUI).removeClass("hidden");
   newLevel();
+});
+
+$(saveButton).on("click", (event) => {
+  currentLevel.name = nameInput.value;
+  levels.push(currentLevel);
+  console.log(currentLevel);
+
+  $(mainMenu).removeClass("hidden");
+  $(backButton).addClass("hidden");
+  $(debugButton).addClass("hidden");
+
+  $(levelSelect).addClass("hidden");
+  $(editorUI).addClass("hidden");
+  $(gameUI).addClass("hidden");
+  $(mapUI).addClass("hidden");
+  $(tutorialUI).addClass("hidden");
 });
 
 $(levelButton).on("click", (event) => {
