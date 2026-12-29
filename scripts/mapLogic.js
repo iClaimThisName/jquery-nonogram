@@ -77,7 +77,7 @@ const printLevel = (level) => {
   level.map.forEach((cell) => {
     const element = document.createElement("div");
     element.index = cell.index;
-    if (!cell.checked) correctTileAmount++;
+    cell.checked ? $(element).addClass("debug") : correctTileAmount++;
 
     $(map).append(element);
 
@@ -87,17 +87,23 @@ const printLevel = (level) => {
 
   let max = Math.max(...rowSets.map((a) => a.length));
 
-  if (Math.max(...columnSets.map((a) => a.length)) > max + "fr") {
+  if (Math.max(...columnSets.map((a) => a.length)) > max) {
     max = Math.max(...columnSets.map((a) => a.length));
   }
 
   mapContainer.style.setProperty("--map-num-space", max + "fr");
 
+  columnSets.forEach((set) => {
+    const div = document.createElement("div");
+    $(div).addClass("map-nums");
+    $(div).addClass("column");
+    div.textContent = set.join(" ");
+    mapContainer.append(div);
+  });
+
   rowSets.forEach((set) => {
     const div = document.createElement("div");
     $(div).addClass("map-nums");
-    //take this line below out, this is only for columns
-    $(div).addClass("column");
     div.textContent = set.join(" ");
     mapContainer.append(div);
   });
@@ -110,25 +116,28 @@ const newLevel = (size) => {
 };
 
 $(map).on("click", (event) => {
-  const cell = event.target;
-  $(cell).toggleClass("checked");
+  if (event.target.index) {
+    const cell = event.target;
+    $(cell).toggleClass("checked");
 
-  if (isEditMode) {
-    currentLevel.map[cell.index].checked = currentLevel.map[cell.index].checked
-      ? false
-      : true;
-  } else {
-    if (
-      (currentLevel.map[cell.index].checked && $(cell).hasClass("checked")) ||
-      (!currentLevel.map[cell.index].checked && !$(cell).hasClass("checked"))
-    ) {
-      correctTileAmount++;
+    if (isEditMode) {
+      currentLevel.map[cell.index].checked = currentLevel.map[cell.index]
+        .checked
+        ? false
+        : true;
     } else {
-      correctTileAmount--;
-    }
-    console.log(correctTileAmount);
-    if (correctTileAmount === currentLevel.size * currentLevel.size) {
-      console.log("win!");
+      if (
+        (currentLevel.map[cell.index].checked && $(cell).hasClass("checked")) ||
+        (!currentLevel.map[cell.index].checked && !$(cell).hasClass("checked"))
+      ) {
+        correctTileAmount++;
+      } else {
+        correctTileAmount--;
+      }
+      console.log(event.target.index);
+      if (correctTileAmount === currentLevel.size * currentLevel.size) {
+        console.log("win!");
+      }
     }
   }
 });

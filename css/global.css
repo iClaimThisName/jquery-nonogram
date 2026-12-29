@@ -5,6 +5,7 @@
 
   --green: rgb(33, 249, 131);
   --blue: rgb(0, 157, 255);
+  --debug: rgba(255, 0, 0, 0);
 }
 
 html {
@@ -52,13 +53,16 @@ button {
 
 .map-nums {
   display: flex;
-  justify-self: center;
+  justify-self: end;
   align-self: center;
+  padding-inline: 8px;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 
   &.column {
     writing-mode: vertical-lr;
+    justify-self: center;
+    align-self: end;
   }
 }
 
@@ -108,6 +112,17 @@ button {
 
 .back-button {
   background-color: var(--green);
+}
+
+.debug {
+  background-image: radial-gradient(var(--debug), transparent);
+}
+
+.debug-button {
+  height: fit-content;
+  width: fit-content;
+  background-color: var(--green);
+  font-size: 12px;
 }
 
 .hidden {

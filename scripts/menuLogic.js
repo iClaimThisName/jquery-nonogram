@@ -2,6 +2,7 @@ const levelButton = document.querySelector("#level-button");
 const tutorialButton = document.querySelector("#tutorial-button");
 const mapEditorButton = document.querySelector("#map-editor-button");
 const backButton = document.querySelector(".back-button");
+const debugButton = document.querySelector(".debug-button");
 
 const mainMenu = document.querySelector(".main-menu");
 const levelSelect = document.querySelector(".level-select");
@@ -10,9 +11,12 @@ const editorUI = document.querySelector(".edit-mode");
 const gameUI = document.querySelector(".game-mode");
 const mapUI = document.querySelector(".map-container");
 
+let isDebugMode = false;
+
 $(backButton).on("click", (event) => {
   $(mainMenu).removeClass("hidden");
   $(backButton).addClass("hidden");
+  $(debugButton).addClass("hidden");
 
   $(levelSelect).addClass("hidden");
   $(editorUI).addClass("hidden");
@@ -52,6 +56,7 @@ $(levelButton).on("click", (event) => {
       $(levelSelect).addClass("hidden");
       $(backButton).removeClass("hidden");
       $(mapUI).removeClass("hidden");
+      $(debugButton).removeClass("hidden");
 
       const lvl = levels.find((item) => item.name === event.target.textContent);
       currentLevel = lvl;
@@ -59,4 +64,20 @@ $(levelButton).on("click", (event) => {
     });
     levelSelect.append(button);
   });
+});
+
+$(debugButton).on("click", (event) => {
+  if (!isDebugMode) {
+    document.documentElement.style.setProperty(
+      "--debug",
+      "rgba(255, 0, 0, 0.4)",
+    );
+    isDebugMode = true;
+  } else {
+    document.documentElement.style.setProperty(
+      "--debug",
+      "rgba(255, 0, 0, 0.0)",
+    );
+    isDebugMode = false;
+  }
 });
