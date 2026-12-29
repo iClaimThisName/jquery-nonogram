@@ -28,21 +28,23 @@ const createEmptyLevel = (size = 20) => {
 };
 
 const printLevel = (level) => {
-  const rowSets = [];
-  const columnSets = [];
-  let rowArray = [];
-  let columnArray = [];
-
   mapContainer.style.setProperty("--map-row", level.size);
   mapContainer.style.setProperty("--map-col", level.size);
 
   map.style.setProperty("--map-row", level.size);
   map.style.setProperty("--map-col", level.size);
-  correctTileAmount = 0;
 
   $(map).empty();
+  correctTileAmount = 0;
 
-  const check = (cell, dir, arr) => {
+  const rowSets = [];
+  let rowArray = [];
+  const columnSets = [];
+  for (let i = 0; i < level.size; i++) {
+    columnSets.push([]);
+  }
+
+  const check = (cell, dir) => {
     let previous;
 
     if (!cell[dir] % level.size === 0) {
@@ -57,20 +59,21 @@ const printLevel = (level) => {
 
     if (cell.checked) {
       if (previous) {
-        arr[arr.length - 1]++;
+        if (dir === "x") rowArray[rowArray.length - 1]++;
+        //for y, get the correct array first based
+        //on the current x
+        if (dir === "y") columnSets[cell.x][columnSets[cell.x].length - 1]++;
       } else {
-        arr.push(1);
+        if (dir === "x") rowArray.push(1);
+        //for y, instead of pushing to rowArray, push to the
+        //array that matches the current x
+        if (dir === "y") columnSets[cell.x].push(1);
       }
     }
 
-    if (cell[dir] === level.size - 1) {
-      if (dir === "x") {
-        rowSets.push(rowArray);
-        rowArray = [];
-      } else {
-        columnSets.push(columnArray);
-        columnArray = [];
-      }
+    if (cell[dir] === level.size - 1 && dir === "x") {
+      rowSets.push(rowArray);
+      rowArray = [];
     }
   };
 
@@ -81,8 +84,8 @@ const printLevel = (level) => {
 
     $(map).append(element);
 
-    check(cell, "x", rowArray);
-    check(cell, "y", columnArray);
+    check(cell, "x");
+    check(cell, "y");
   });
 
   let max = Math.max(...rowSets.map((a) => a.length));
@@ -137,7 +140,8 @@ $(map).on("click", (event) => {
       } else {
         correctTileAmount--;
       }
-      console.log(event.target.index);
+      console.log(cell.index);
+      console.log("y: " + currentLevel.map[cell.index].y);
       if (correctTileAmount === currentLevel.size * currentLevel.size) {
         console.log("win!");
       }
