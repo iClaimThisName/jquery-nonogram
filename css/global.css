@@ -49,6 +49,7 @@ button {
   grid-template-columns: var(--map-num-space) repeat(var(--map-col), 1fr);
   grid-template-rows: var(--map-num-space) repeat(var(--map-row), 1fr);
   height: 60%;
+  background-color: lightcyan;
 }
 
 .map-nums {
