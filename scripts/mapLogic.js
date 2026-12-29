@@ -60,13 +60,9 @@ const printLevel = (level) => {
     if (cell.checked) {
       if (previous) {
         if (dir === "x") rowArray[rowArray.length - 1]++;
-        //for y, get the correct array first based
-        //on the current x
         if (dir === "y") columnSets[cell.x][columnSets[cell.x].length - 1]++;
       } else {
         if (dir === "x") rowArray.push(1);
-        //for y, instead of pushing to rowArray, push to the
-        //array that matches the current x
         if (dir === "y") columnSets[cell.x].push(1);
       }
     }
@@ -140,8 +136,7 @@ $(map).on("click", (event) => {
       } else {
         correctTileAmount--;
       }
-      console.log(cell.index);
-      console.log("y: " + currentLevel.map[cell.index].y);
+
       if (correctTileAmount === currentLevel.size * currentLevel.size) {
         console.log("win!");
       }
