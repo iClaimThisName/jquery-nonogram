@@ -16,6 +16,8 @@ const mapUI = document.querySelector(".map-container");
 let isDebugMode = false;
 
 $(backButton).on("click", (event) => {
+  nameInput.value = "";
+
   $(mainMenu).removeClass("hidden");
   $(header).removeClass("hidden");
   $(backButton).addClass("hidden");
@@ -48,6 +50,7 @@ $(saveButton).on("click", (event) => {
   currentLevel.name = nameInput.value;
   levels.push(currentLevel);
   console.log(currentLevel);
+  nameInput.value = "";
 
   $(mainMenu).removeClass("hidden");
   $(header).removeClass("hidden");
