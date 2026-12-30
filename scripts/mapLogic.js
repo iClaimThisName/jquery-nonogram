@@ -93,7 +93,9 @@ const printLevel = (level) => {
   while (mapContainer.children.length > 2) {
     mapContainer.lastChild.remove();
   }
-  mapContainer.style.setProperty("--map-num-space", max + "fr");
+  if (max > 0) {
+    mapContainer.style.setProperty("--map-num-space", max + "fr");
+  }
 
   columnSets.forEach((set) => {
     const div = document.createElement("div");

@@ -1,7 +1,7 @@
 :root {
   --map-col: 1;
   --map-row: 1;
-  --map-num-space: 0fr;
+  --map-num-space: 0;
 
   --green: rgb(13, 249, 119);
   --blue: rgb(0, 72, 255);
@@ -84,7 +84,10 @@ button {
   grid-template-columns: var(--map-num-space) repeat(var(--map-col), 1fr);
   grid-template-rows: var(--map-num-space) repeat(var(--map-row), 1fr);
   height: 60%;
-  background-color: lightcyan;
+
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.094);
+  backdrop-filter: blur(20px);
 }
 
 .map-nums {
@@ -113,14 +116,14 @@ button {
   grid-template-columns: repeat(var(--map-col), 1fr);
   grid-template-rows: repeat(var(--map-row), 1fr);
 
-  border: 4px solid black;
+  border: 4px solid white;
   border-radius: 1rem;
   background-color: var(--green);
 }
 
 .map > div {
   aspect-ratio: 1/1;
-  border: 1px dashed var(--blue);
+  border: 1px dashed rgba(255, 255, 255, 0.75);
 }
 
 .checked {
