@@ -70,9 +70,7 @@ $(levelButton).on("click", (event) => {
   $(backButton).removeClass("hidden");
   $(levelSelect).removeClass("hidden");
 
-  while (levelSelect.lastChild) {
-    levelSelect.removeChild(levelSelect.lastChild);
-  }
+  $(levelSelect).empty();
 
   levels.forEach((level) => {
     const button = document.createElement("button");
