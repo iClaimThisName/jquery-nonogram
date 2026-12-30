@@ -3,9 +3,14 @@
   --map-row: 1;
   --map-num-space: 0fr;
 
-  --green: rgb(33, 249, 131);
-  --blue: rgb(0, 157, 255);
+  --green: rgb(13, 249, 119);
+  --blue: rgb(0, 72, 255);
   --debug: rgba(255, 0, 0, 0);
+}
+
+@font-face {
+  font-family: constance;
+  src: url(../fonts/Constance.otf);
 }
 
 html {
@@ -25,6 +30,11 @@ body {
   gap: 1rem;
   height: 100%;
   width: 100%;
+
+  background-image: url(../images/frutiger-desktop.png);
+  background-size: cover;
+  box-shadow: inset 0 0 0 50vw rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
 }
 
 button {
@@ -33,9 +43,23 @@ button {
   border-radius: 1rem;
   padding: 0.5rem;
   background-color: var(--blue);
+  color: white;
+  border: 2px solid white;
+  font-family: constance, arial;
   font-size: 1.5rem;
+  background: linear-gradient(
+    #e9fbff 0%,
+    #7fd6ff 15%,
+    var(--blue) 35%,
+    #0286fa 100%
+  );
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
 
   cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 4px 4px var(--blue) inset;
+  }
 }
 
 .main-menu {
@@ -106,24 +130,26 @@ button {
 }
 
 .save-button {
-  width: 150px;
-  height: 80px;
   background-color: var(--blue);
 }
 
-.back-button {
-  background-color: var(--green);
+.back-button,
+.debug-button {
+  font-size: 1rem;
+  background: linear-gradient(
+    #e9fff5 0%,
+    #7fffb0 15%,
+    var(--green) 35%,
+    #29fb8b 100%
+  );
+
+  &:hover {
+    box-shadow: 0 4px 4px var(--green) inset;
+  }
 }
 
 .debug {
   background-image: radial-gradient(var(--debug), transparent);
-}
-
-.debug-button {
-  height: fit-content;
-  width: fit-content;
-  background-color: var(--green);
-  font-size: 12px;
 }
 
 .hidden {
