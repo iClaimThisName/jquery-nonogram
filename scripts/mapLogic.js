@@ -95,6 +95,8 @@ const printLevel = (level) => {
   }
   if (max > 0) {
     mapContainer.style.setProperty("--map-num-space", max + "fr");
+  } else {
+    mapContainer.style.setProperty("--map-num-space", "0");
   }
 
   columnSets.forEach((set) => {

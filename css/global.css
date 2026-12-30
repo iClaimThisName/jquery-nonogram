@@ -95,7 +95,7 @@ button {
   justify-self: end;
   align-self: center;
   padding-inline: 8px;
-  font-size: 12px;
+  font-size: calc(0.2rem + 1vh);
   font-variant-numeric: tabular-nums;
 
   &.column {
@@ -116,7 +116,7 @@ button {
   grid-template-columns: repeat(var(--map-col), 1fr);
   grid-template-rows: repeat(var(--map-row), 1fr);
 
-  border: 4px solid white;
+  border: 2px solid white;
   border-radius: 1rem;
   background-color: var(--green);
 }
@@ -162,10 +162,56 @@ button {
   }
 }
 
+.debug-button {
+  font-size: 0.5rem;
+}
+
 .debug {
   background-image: radial-gradient(var(--debug), transparent);
 }
 
 .hidden {
   display: none;
+}
+
+@media screen and (min-height: 600px) {
+  .map-nums {
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-height: 500px) {
+  button {
+    font-size: 16px;
+  }
+
+  .back-button {
+    font-size: 12px;
+  }
+
+  .save-button {
+    font-size: 12px;
+  }
+
+  .debug-button {
+    font-size: 8px;
+  }
+
+  .map {
+    border-radius: 8px;
+  }
+
+  .map-nums {
+    font-size: 6px;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  header {
+    font-size: 3rem;
+  }
+
+  .map-container {
+    height: 40%;
+  }
 }
