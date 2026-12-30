@@ -4,6 +4,7 @@ const mapEditorButton = document.querySelector("#map-editor-button");
 const backButton = document.querySelector(".back-button");
 const debugButton = document.querySelector(".debug-button");
 const saveButton = document.querySelector(".save-button");
+const winButton = document.querySelector(".win-message");
 
 const mainMenu = document.querySelector(".main-menu");
 const header = document.querySelector(".header");
@@ -17,6 +18,33 @@ let isDebugMode = false;
 
 $(backButton).on("click", (event) => {
   nameInput.value = "";
+  document.documentElement.style.setProperty("--visibility", "visible");
+  document.documentElement.style.setProperty(
+    "--cell-border",
+    "rgba(255, 255, 255, 0.75)",
+  );
+  $(winButton).addClass("hidden");
+
+  $(mainMenu).removeClass("hidden");
+  $(header).removeClass("hidden");
+  $(backButton).addClass("hidden");
+  $(debugButton).addClass("hidden");
+
+  $(levelSelect).addClass("hidden");
+  $(editorUI).addClass("hidden");
+  $(gameUI).addClass("hidden");
+  $(mapUI).addClass("hidden");
+  $(tutorialUI).addClass("hidden");
+});
+
+$(winButton).on("click", (event) => {
+  nameInput.value = "";
+  document.documentElement.style.setProperty("--visibility", "visible");
+  document.documentElement.style.setProperty(
+    "--cell-border",
+    "rgba(255, 255, 255, 0.75)",
+  );
+  $(winButton).addClass("hidden");
 
   $(mainMenu).removeClass("hidden");
   $(header).removeClass("hidden");

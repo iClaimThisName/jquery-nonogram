@@ -142,6 +142,15 @@ $(map).on("click", (event) => {
       }
 
       if (correctTileAmount === currentLevel.size * currentLevel.size) {
+        document.documentElement.style.setProperty("--visibility", "hidden");
+        document.documentElement.style.setProperty(
+          "--cell-border",
+          "rgba(255, 255, 255, 0)",
+        );
+        mapContainer.style.setProperty("--map-num-space", "0");
+
+        $(debugButton).addClass("hidden");
+        $(winButton).removeClass("hidden");
         console.log("win!");
       }
     }

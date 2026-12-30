@@ -6,6 +6,9 @@
   --green: rgb(13, 249, 119);
   --blue: rgb(0, 72, 255);
   --debug: rgba(255, 0, 0, 0);
+
+  --visibility: visible;
+  --cell-border: rgba(255, 255, 255, 0.75);
 }
 
 @font-face {
@@ -84,6 +87,7 @@ button {
   grid-template-columns: var(--map-num-space) repeat(var(--map-col), 1fr);
   grid-template-rows: var(--map-num-space) repeat(var(--map-row), 1fr);
   height: 60%;
+  aspect-ratio: 1/1;
 
   border-radius: 1rem;
   background-color: rgba(255, 255, 255, 0.094);
@@ -91,6 +95,7 @@ button {
 }
 
 .map-nums {
+  visibility: var(--visibility);
   display: flex;
   justify-self: end;
   align-self: center;
@@ -123,7 +128,7 @@ button {
 
 .map > div {
   aspect-ratio: 1/1;
-  border: 1px dashed rgba(255, 255, 255, 0.75);
+  border: 1px dashed var(--cell-border);
 }
 
 .checked {
@@ -240,5 +245,9 @@ button {
 
   .tutorial-mode > img {
     width: 80%;
+  }
+
+  .map-nums {
+    font-size: 10px;
   }
 }
