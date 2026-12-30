@@ -1,28 +1,25 @@
-const levelButton = document.querySelector("#level-button");
-const tutorialButton = document.querySelector("#tutorial-button");
-const mapEditorButton = document.querySelector("#map-editor-button");
-const backButton = document.querySelector(".back-button");
-const debugButton = document.querySelector(".debug-button");
-const saveButton = document.querySelector(".save-button");
-const winButton = document.querySelector(".win-message");
+const levelButton = $("#level-button").get(0);
+const tutorialButton = $("#tutorial-button").get(0);
+const mapEditorButton = $("#map-editor-button").get(0);
+const backButton = $(".back-button").get(0);
+const debugButton = $(".debug-button").get(0);
+const saveButton = $(".save-button").get(0);
+const winButton = $(".win-message").get(0);
 
-const mainMenu = document.querySelector(".main-menu");
-const header = document.querySelector(".header");
-const levelSelect = document.querySelector(".level-select");
-const tutorialUI = document.querySelector(".tutorial-mode");
-const editorUI = document.querySelector(".edit-mode");
-const gameUI = document.querySelector(".game-mode");
-const mapUI = document.querySelector(".map-container");
+const mainMenu = $(".main-menu").get(0);
+const header = $(".header").get(0);
+const levelSelect = $(".level-select").get(0);
+const tutorialUI = $(".tutorial-mode").get(0);
+const editorUI = $(".edit-mode").get(0);
+const gameUI = $(".game-mode").get(0);
+const mapUI = $(".map-container").get(0);
 
 let isDebugMode = false;
 
 $(backButton).on("click", (event) => {
   nameInput.value = "";
-  document.documentElement.style.setProperty("--visibility", "visible");
-  document.documentElement.style.setProperty(
-    "--cell-border",
-    "rgba(255, 255, 255, 0.75)",
-  );
+  $(":root")[0].style.setProperty("--visibility", "visible");
+  $(":root")[0].style.setProperty("--cell-border", "rgba(255, 255, 255, 0.75)");
   $(winButton).addClass("hidden");
 
   $(mainMenu).removeClass("hidden");
@@ -39,11 +36,8 @@ $(backButton).on("click", (event) => {
 
 $(winButton).on("click", (event) => {
   nameInput.value = "";
-  document.documentElement.style.setProperty("--visibility", "visible");
-  document.documentElement.style.setProperty(
-    "--cell-border",
-    "rgba(255, 255, 255, 0.75)",
-  );
+  $(":root")[0].style.setProperty("--visibility", "visible");
+  $(":root")[0].style.setProperty("--cell-border", "rgba(255, 255, 255, 0.75)");
   $(winButton).addClass("hidden");
 
   $(mainMenu).removeClass("hidden");
@@ -100,9 +94,11 @@ $(levelButton).on("click", (event) => {
 
   $(levelSelect).empty();
 
+  isEditMode = false;
+
   levels.forEach((level) => {
-    const button = document.createElement("button");
-    button.textContent = level.name;
+    const button = $("<button>")[0];
+    $(button).text(level.name);
 
     $(button).on("click", (event) => {
       $(levelSelect).addClass("hidden");
@@ -110,7 +106,7 @@ $(levelButton).on("click", (event) => {
       $(mapUI).removeClass("hidden");
       $(debugButton).removeClass("hidden");
 
-      const lvl = levels.find((item) => item.name === event.target.textContent);
+      const lvl = levels.find((item) => item.name === $(event.target).text());
       currentLevel = lvl;
       printLevel(lvl);
     });
@@ -120,16 +116,10 @@ $(levelButton).on("click", (event) => {
 
 $(debugButton).on("click", (event) => {
   if (!isDebugMode) {
-    document.documentElement.style.setProperty(
-      "--debug",
-      "rgba(255, 0, 0, 0.4)",
-    );
+    $(":root")[0].style.setProperty("--debug", "rgba(255, 0, 0, 0.4)");
     isDebugMode = true;
   } else {
-    document.documentElement.style.setProperty(
-      "--debug",
-      "rgba(255, 0, 0, 0.0)",
-    );
+    $(":root")[0].style.setProperty("--debug", "rgba(255, 0, 0, 0.0)");
     isDebugMode = false;
   }
 });

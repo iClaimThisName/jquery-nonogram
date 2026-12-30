@@ -1,6 +1,6 @@
-const map = document.querySelector(".map");
-const mapContainer = document.querySelector(".map-container");
-const nameInput = document.querySelector(".level-name");
+const map = $(".map").get(0);
+const mapContainer = $(".map-container").get(0);
+const nameInput = $(".level-name").get(0);
 let isEditMode = false;
 let correctTileAmount = 0;
 
@@ -74,7 +74,7 @@ const printLevel = (level) => {
   };
 
   level.map.forEach((cell) => {
-    const element = document.createElement("div");
+    const element = $("<div>")[0];
     element.index = cell.index;
     cell.checked ? $(element).addClass("debug") : correctTileAmount++;
 
@@ -100,7 +100,7 @@ const printLevel = (level) => {
   }
 
   columnSets.forEach((set) => {
-    const div = document.createElement("div");
+    const div = $("<div>")[0];
     $(div).addClass("map-nums");
     $(div).addClass("column");
     div.textContent = set.join(" ");
@@ -108,7 +108,7 @@ const printLevel = (level) => {
   });
 
   rowSets.forEach((set) => {
-    const div = document.createElement("div");
+    const div = $("<div>")[0];
     $(div).addClass("map-nums");
     div.textContent = set.join(" ");
     mapContainer.append(div);
@@ -142,8 +142,8 @@ $(map).on("click", (event) => {
       }
 
       if (correctTileAmount === currentLevel.size * currentLevel.size) {
-        document.documentElement.style.setProperty("--visibility", "hidden");
-        document.documentElement.style.setProperty(
+        $(":root")[0].style.setProperty("--visibility", "hidden");
+        $(":root")[0].style.setProperty(
           "--cell-border",
           "rgba(255, 255, 255, 0)",
         );
@@ -151,7 +151,6 @@ $(map).on("click", (event) => {
 
         $(debugButton).addClass("hidden");
         $(winButton).removeClass("hidden");
-        console.log("win!");
       }
     }
   }
