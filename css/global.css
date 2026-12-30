@@ -37,23 +37,34 @@ body {
   backdrop-filter: blur(5px);
 }
 
-button {
+header {
+  font-family: constance, arial;
+  font-size: 4rem;
   text-transform: uppercase;
+  color: white;
+  -webkit-text-stroke: 1px var(--blue);
+}
+
+button {
   border: none;
   border-radius: 1rem;
   padding: 0.5rem;
-  background-color: var(--blue);
-  color: white;
   border: 2px solid white;
+
+  background:
+    radial-gradient(
+      farthest-corner at bottom center,
+      rgba(255, 255, 255, 0.5),
+      transparent
+    ),
+    linear-gradient(#e9fbff 0%, #7fd6ff 15%, var(--blue) 35%, #0286fa 100%);
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+
   font-family: constance, arial;
   font-size: 1.5rem;
-  background: linear-gradient(
-    #e9fbff 0%,
-    #7fd6ff 15%,
-    var(--blue) 35%,
-    #0286fa 100%
-  );
-  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  color: white;
+  text-transform: uppercase;
+  text-shadow: 0 2px 0.5em rgba(0, 0, 0, 0.2);
 
   cursor: pointer;
 

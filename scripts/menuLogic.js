@@ -6,6 +6,7 @@ const debugButton = document.querySelector(".debug-button");
 const saveButton = document.querySelector(".save-button");
 
 const mainMenu = document.querySelector(".main-menu");
+const header = document.querySelector(".header");
 const levelSelect = document.querySelector(".level-select");
 const tutorialUI = document.querySelector(".tutorial-mode");
 const editorUI = document.querySelector(".edit-mode");
@@ -16,6 +17,7 @@ let isDebugMode = false;
 
 $(backButton).on("click", (event) => {
   $(mainMenu).removeClass("hidden");
+  $(header).removeClass("hidden");
   $(backButton).addClass("hidden");
   $(debugButton).addClass("hidden");
 
@@ -28,12 +30,14 @@ $(backButton).on("click", (event) => {
 
 $(tutorialButton).on("click", (event) => {
   $(mainMenu).addClass("hidden");
+  $(header).addClass("hidden");
   $(backButton).removeClass("hidden");
   $(tutorialUI).removeClass("hidden");
 });
 
 $(mapEditorButton).on("click", (event) => {
   $(mainMenu).addClass("hidden");
+  $(header).addClass("hidden");
   $(backButton).removeClass("hidden");
   $(mapUI).removeClass("hidden");
   $(editorUI).removeClass("hidden");
@@ -46,6 +50,7 @@ $(saveButton).on("click", (event) => {
   console.log(currentLevel);
 
   $(mainMenu).removeClass("hidden");
+  $(header).removeClass("hidden");
   $(backButton).addClass("hidden");
   $(debugButton).addClass("hidden");
 
@@ -58,6 +63,7 @@ $(saveButton).on("click", (event) => {
 
 $(levelButton).on("click", (event) => {
   $(mainMenu).addClass("hidden");
+  $(header).addClass("hidden");
   $(backButton).removeClass("hidden");
   $(levelSelect).removeClass("hidden");
 
